@@ -1,0 +1,260 @@
+@use "../abstracts/index" as a;
+
+.hero {
+  background-image: url('../../../assets/images/hero/hero_img.webp');
+  min-height: 100vh;
+  position: relative;
+  margin-bottom: 55px;
+
+  &::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    opacity: .9;
+    background: a.$accent-bgc1;
+    background: linear-gradient(45deg, a.$accent-bgc1 0%, a.$accent-bgc2 100%);
+  }
+}
+
+.hero_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 0;
+}
+
+.header_logo {
+  max-width: 170px;
+  position: relative;
+}
+
+.header_nav_wrapper {
+  transform: translateX(100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: a.$accent-bgc1;
+  background: linear-gradient(45deg, a.$accent-bgc1 0%, a.$accent-bgc2 100%);
+  z-index: 3;
+
+  & .social_wrapper {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &.nav--active {
+    transform: translateX(0);
+  }
+}
+
+.hamburger {
+  background-color: transparent;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+}
+
+.hamburger::before,
+.hamburger::after,
+.hamburger .hamburger_line {
+  content: "";
+  display: block;
+  width: 25px;
+  height: 2px;
+  background-color: a.$accent-color--light;
+  transition: all 0.5s ease;
+}
+
+.hamburger_wrapper.hamburger_wrapper--active {
+  position: fixed;
+  top: 30px;
+  right: 15px;
+  z-index: 11;
+}
+
+.hamburger.hamburger--active .hamburger_line {
+  opacity: 0;
+}
+
+.hamburger.hamburger--active::before,
+.hamburger.hamburger--active::after {
+  position: absolute;
+  top: 50%;
+}
+
+.hamburger.hamburger--active::before {
+  transform: rotate(45deg);
+}
+
+.hamburger.hamburger--active::after {
+  transform: rotate(-45deg);
+}
+
+.header_nav {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 100%;
+  transform: translate(-50%, -40%);
+  text-align: center;
+
+  & li {
+    position: relative;
+    padding: 15px 0;
+    cursor: pointer;
+  }
+}
+
+.hero_text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+
+  font-family: a.$font-title;
+  text-transform: uppercase;
+  color: a.$accent-color--light;
+
+  & .slick-dots li:not(:last-child) {
+    margin-bottom: 15px;
+  }
+}
+
+.hero_scroll_wrapper {
+  position: absolute;
+  left: 50%;
+  bottom: 50px;
+  transform: translateX(-50%);
+}
+
+@include a.bp-devices(tablet) {
+  .header_logo img {
+    min-width: 240px;
+  }
+
+  .hero_text .slick-dots {
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+@include a.bp-devices(s-laptop) {
+  .hero {
+    margin-bottom: 100px;
+  }
+
+  .header_logo img {
+    min-width: 210px;
+  }
+
+  .header_nav_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    background: transparent;
+    transform: translateX(0);
+    position: static;
+
+    & .social_wrapper {
+      position: static;
+      transform: none;
+    }
+  }
+
+  .header_nav {
+    position: static;
+    transform: none;
+
+    & ul {
+      display: flex;
+      gap: 40px;
+    }
+
+    & li {
+      padding: 0 0 0 25px;
+      transition: all .3s ease;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 9px;
+        height: 9px;
+        border: 1px solid a.$accent-color--light;
+        border-radius: 50%;
+        background-color: transparent;
+      }
+
+      &:hover::before,
+      &:active::before {
+        background-color: a.$accent-color--light;
+      }
+    }
+  }
+
+  .hamburger_wrapper {
+    display: none;
+  }
+
+  .hero_text .slick-dots {
+    right: 30px;
+
+    & li:not(:last-child) {
+      margin-bottom: 40px;
+    }
+  }
+}
+
+@include a.bp-devices(l-laptop) {
+  .hero_header {
+    gap: 145px;
+  }
+
+  .header_nav_wrapper {
+    gap: 110px;
+  }
+
+  .hero_text .slick-dots {
+    right: 50px;
+  }
+}
+
+@include a.bp-devices(monitor4k) {
+  .header_logo img {
+    min-width: 430px;
+  }
+
+  .header_nav {
+    & li {
+      padding: 0 0 0 45px;
+
+      &::before {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .hero_text .slick-dots {
+    right: 90px;
+
+    & li:not(:last-child) {
+      margin-bottom: 65px;
+    }
+  }
+}
