@@ -132,8 +132,8 @@ L.tileLayer('https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x
 let customIcon = L.icon({
   iconUrl: 'assets/icons/map_icon.svg',
 
-  iconSize: [106, 106], // size of the icon
-  iconAnchor: [22, 94], // point of the icon which will correspond to marker's location
+  iconSize: [106, 106],
+  iconAnchor: [22, 94],
 });
 
 L.marker([40.695947, -73.939350], { icon: customIcon }).addTo(map);
